@@ -44,43 +44,53 @@
     <!-- Response list -->
     <div id="responseView" hidden>
       
-      <!-- Generate Invitation Link -->
-      <div class="card invitation-generator">
-        <h3>🔗 Tạo link thư mời</h3>
-        <form id="generateForm" class="generate-form">
-          <div class="form-group">
-            <label for="guestName">Tên khách mời</label>
-            <input 
-              type="text" 
-              id="guestName" 
-              name="guestName" 
-              placeholder="Nguyễn Văn A" 
-              required 
-            />
-          </div>
-          <button type="submit" class="btn btn-primary" id="generateBtn">
-            Tạo link
-          </button>
-        </form>
-        <div id="generatedResult" class="generated-result" hidden>
-          <p class="success-msg">✅ Link đã được tạo!</p>
-          <div class="link-display">
-            <input type="text" id="generatedLink" readonly />
-            <button type="button" class="btn btn-secondary" id="copyBtn">
-              📋 Copy
+      <!-- Tabs Navigation -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="invitations">🔗 Thư mời</button>
+        <button class="tab-btn" data-tab="responses">💬 Phản hồi</button>
+      </div>
+
+      <!-- Tab: Invitations -->
+      <div class="tab-content active" id="tab-invitations">
+        <!-- Generate Invitation Link -->
+        <div class="card invitation-generator">
+          <h3>Tạo link thư mời</h3>
+          <form id="generateForm" class="generate-form">
+            <div class="form-group">
+              <label for="guestName">Tên khách mời</label>
+              <input 
+                type="text" 
+                id="guestName" 
+                name="guestName" 
+                placeholder="Nguyễn Văn A" 
+                required 
+              />
+            </div>
+            <button type="submit" class="btn btn-primary" id="generateBtn">
+              Tạo link
             </button>
+          </form>
+          <div id="generatedResult" class="generated-result" hidden>
+            <p class="success-msg">✅ Link đã được tạo!</p>
+            <div class="link-display">
+              <input type="text" id="generatedLink" readonly />
+              <button type="button" class="btn btn-secondary" id="copyBtn">
+                📋 Copy
+              </button>
+            </div>
           </div>
+        </div>
+
+        <!-- Invitations List -->
+        <div class="invitations-section">
+          <h3>Danh sách thư mời (<span id="invitationCount">0</span>)</h3>
+          <div id="invitationsList" class="invitations-list"></div>
         </div>
       </div>
 
-      <!-- Invitations List -->
-      <div class="invitations-section">
-        <h3>📋 Danh sách thư mời đã tạo (<span id="invitationCount">0</span>)</h3>
-        <div id="invitationsList" class="invitations-list"></div>
-      </div>
-
-      <!-- Responses section -->
-      <div class="actions-bar">
+      <!-- Tab: Responses -->
+      <div class="tab-content" id="tab-responses">
+        <div class="actions-bar">
         <div class="stats">
           <div class="stat-card">
             <span class="stat-label">Tổng số phản hồi</span>
@@ -137,6 +147,9 @@
       <p id="emptyState" class="empty-state" hidden>
         Chưa có phản hồi nào.
       </p>
+      </div>
+      <!-- End Tab: Responses -->
+      
     </div>
   </main>
 

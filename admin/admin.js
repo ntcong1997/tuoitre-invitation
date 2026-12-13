@@ -411,6 +411,21 @@
     loginForm.dispatchEvent(new Event("submit"));
   }
 
+  // ================= TABS =================
+  $$(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tabName = btn.dataset.tab;
+      
+      // Update buttons
+      $$(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      
+      // Update content
+      $$(".tab-content").forEach((c) => c.classList.remove("active"));
+      $(`#tab-${tabName}`).classList.add("active");
+    });
+  });
+
   // ================= INVITATION GENERATOR =================
   const generateForm = $("#generateForm");
   const generateBtn = $("#generateBtn");
