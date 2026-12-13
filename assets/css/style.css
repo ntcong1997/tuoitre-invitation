@@ -210,6 +210,7 @@ h2 b { color: var(--red); }
 .q legend small { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .q__no { display: inline-block; min-width: 34px; font-family: var(--mono); font-size: 13px; font-weight: 800; color: var(--red); }
 .q__hint { margin: -8px 0 14px; font-size: 14px; color: var(--muted); font-weight: 500; }
+.q__section-title { margin: 0 0 20px; font-size: 16px; font-weight: 700; color: rgba(255,255,255,.75); }
 .branch { animation: fadeUp .45s ease both; }
 
 .q input[type="text"], .q textarea {
