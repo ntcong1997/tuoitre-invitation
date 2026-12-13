@@ -256,23 +256,36 @@
   const iconPlay = $(".music-icon--play", musicBtn);
   const iconPause = $(".music-icon--pause", musicBtn);
 
+  const setPlaying = (playing) => {
+    musicBtn.classList.toggle("is-playing", playing);
+    iconPlay.hidden = playing;
+    iconPause.hidden = !playing;
+    musicBtn.setAttribute("aria-label", playing ? "Dừng nhạc nền" : "Phát nhạc nền");
+  };
+
   if (music && musicBtn) {
     music.volume = 0.35;
 
-    musicBtn.addEventListener("click", () => {
+    // Autoplay on first user interaction
+    const tryAutoplay = () => {
+      music.play().then(() => {
+        setPlaying(true);
+      }).catch(() => {});
+      document.removeEventListener("click", tryAutoplay);
+      document.removeEventListener("scroll", tryAutoplay);
+      document.removeEventListener("keydown", tryAutoplay);
+    };
+    document.addEventListener("click", tryAutoplay);
+    document.addEventListener("scroll", tryAutoplay);
+    document.addEventListener("keydown", tryAutoplay);
+
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       if (music.paused) {
-        music.play().then(() => {
-          musicBtn.classList.add("is-playing");
-          iconPlay.hidden = true;
-          iconPause.hidden = false;
-          musicBtn.setAttribute("aria-label", "Dừng nhạc nền");
-        }).catch(() => {});
+        music.play().then(() => setPlaying(true)).catch(() => {});
       } else {
         music.pause();
-        musicBtn.classList.remove("is-playing");
-        iconPlay.hidden = false;
-        iconPause.hidden = true;
-        musicBtn.setAttribute("aria-label", "Phát nhạc nền");
+        setPlaying(false);
       }
     });
   }
