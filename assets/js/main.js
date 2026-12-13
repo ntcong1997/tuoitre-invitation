@@ -249,4 +249,31 @@
     form.hidden = false;
     $(".rsvp__card").scrollIntoView({ behavior: "smooth", block: "start" });
   }));
+
+  /* ---------- Background music ---------- */
+  const music = $("#bgMusic");
+  const musicBtn = $("#musicBtn");
+  const iconPlay = $(".music-icon--play", musicBtn);
+  const iconPause = $(".music-icon--pause", musicBtn);
+
+  if (music && musicBtn) {
+    music.volume = 0.35;
+
+    musicBtn.addEventListener("click", () => {
+      if (music.paused) {
+        music.play().then(() => {
+          musicBtn.classList.add("is-playing");
+          iconPlay.hidden = true;
+          iconPause.hidden = false;
+          musicBtn.setAttribute("aria-label", "Dừng nhạc nền");
+        }).catch(() => {});
+      } else {
+        music.pause();
+        musicBtn.classList.remove("is-playing");
+        iconPlay.hidden = false;
+        iconPause.hidden = true;
+        musicBtn.setAttribute("aria-label", "Phát nhạc nền");
+      }
+    });
+  }
 })();

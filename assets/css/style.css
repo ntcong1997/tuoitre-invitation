@@ -300,6 +300,19 @@ h2 b { color: var(--red); }
 .lightbox__cap { margin: 20px 0 0; max-width: 720px; text-align: center; color: rgba(255, 255, 255, .85); }
 .lightbox__close { position: absolute; top: 14px; right: 18px; background: none; border: 0; color: #fff; font-size: 44px; line-height: 1; }
 
+/* ---------- Music Player ---------- */
+.music-player { position: fixed; bottom: 28px; right: 28px; z-index: 100; }
+.music-btn {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--red); color: #fff; border: none;
+  font-size: 20px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(214, 31, 38, .4);
+  transition: transform .2s, box-shadow .2s;
+}
+.music-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(214, 31, 38, .6); }
+.music-btn.is-playing { animation: spin 4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
 .reveal.is-in { opacity: 1; transform: none; }
