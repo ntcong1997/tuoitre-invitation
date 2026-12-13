@@ -40,6 +40,7 @@
         sessionStorage.setItem("admin_key", key);
         loginCard.hidden = true;
         responseView.hidden = false;
+        await loadInvitations();
       } else {
         loginError.hidden = false;
         $("#adminKey").value = "";
@@ -634,13 +635,6 @@
   }
 
   // Auto-load invitations when login success
-  const originalLoadResponses = loadResponses;
-  loadResponses = async function (key) {
-    const success = await originalLoadResponses(key);
-    if (success) {
-      await loadInvitations();
-    }
-    return success;
-  };
+  // (loadInvitations is called directly in loginForm submit handler)
 })();
 
