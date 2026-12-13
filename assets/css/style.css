@@ -1,6 +1,6 @@
 :root {
-  --bg: #0f0f10;
-  --bg-2: #18181a;
+  --bg: #0d1117;
+  --bg-2: #161b22;
   --red: #e01b22;
   --red-2: #b3121a;
   --cream: #f6f1e7;
@@ -21,7 +21,7 @@ body {
 }
 body::before { /* red glow */
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(224, 27, 34, .28), transparent 70%);
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(224, 27, 34, .22), transparent 70%), radial-gradient(ellipse 60% 40% at 80% 80%, rgba(14, 60, 100, .18), transparent 60%);
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -63,7 +63,7 @@ h2 b { color: var(--red); }
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
   padding: 14px clamp(16px, 4vw, 48px);
-  background: rgba(15, 15, 16, .75); backdrop-filter: blur(12px);
+  background: rgba(13, 17, 23, .82); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
 .topbar__nav { display: flex; gap: 28px; font-size: 14px; font-weight: 600; }

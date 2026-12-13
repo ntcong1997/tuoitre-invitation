@@ -23,6 +23,10 @@
     $$('.guest-name-placeholder').forEach((el) => {
       el.textContent = guestName;
     });
+    
+    // Show name on ticket stub
+    const stubName = $('.js-guest-name');
+    if (stubName) stubName.textContent = guestName.toUpperCase();
   }
 
   /* ---------- Reveal on scroll ---------- */

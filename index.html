@@ -25,13 +25,13 @@
     <nav class="topbar__nav">
       <a href="#thong-diep">Thông điệp</a>
     </nav>
-    <a href="#xac-nhan" class="btn btn--sm">Xác nhận tham dự</a>
+    <a href="#xac-nhan" class="btn btn--sm">Phản hồi thư mời</a>
   </header>
 
   <main id="top">
     <!-- ================= TICKET ================= -->
     <section class="ticket-zone">
-      <p class="kicker"><i class="dot"></i>Thư mời tham dự sự kiện</p>
+      <p class="kicker"><i class="dot"></i>Thư mời tham dự chương trình</p>
 
       <article class="ticket">
         <div class="ticket__main">
@@ -41,7 +41,7 @@
 
           <div class="ticket__info">
             <div class="ticket__title">
-              <span class="label">Trân trọng kính mời bạn tham dự</span>
+              <span class="label">Trân trọng kính mời <span class="guest-name-placeholder">bạn</span> tham dự</span>
               <h1>Welcome to <b>Tuổi Trẻ</b></h1>
             </div>
 
@@ -51,14 +51,14 @@
               <div><dt class="label">Địa điểm</dt><dd><strong>Hội trường</strong><span>Tầng 2</span></dd></div>
             </dl>
 
-            <p class="ticket__note">Hãy cùng tham gia và <b>mang đến câu chuyện của riêng mình!</b></p>
+            <p class="ticket__note">Hãy tham gia và <b>mang đến câu chuyện của riêng mình!</b></p>
           </div>
         </div>
 
         <aside class="ticket__stub">
           <div class="stub__top">
             <span class="label label--light">Khách mời</span>
-            <span class="stub__admit">1 KHÁCH MỜI</span>
+            <span class="stub__admit stub__name js-guest-name">—</span>
           </div>
           <div class="stub__date"><strong>19</strong><span>THÁNG 12<br />2026</span></div>
           <div class="stub__time"><span>08:30</span><span>HỘI TRƯỜNG · TẦNG 2</span></div>
@@ -68,7 +68,6 @@
       </article>
 
       <div class="actions">
-        <a href="#xac-nhan" class="btn">Xác nhận tham dự →</a>
         <button class="btn btn--ghost js-ics" type="button">Lưu vào lịch</button>
       </div>
 
@@ -94,29 +93,23 @@
       <p class="message__home-sub reveal">cùng chia sẻ những giá trị và tiếp nối một hành trình.</p>
 
       <div class="message__event">
-        <p class="message__para reveal"><b>Welcome to Tuổi Trẻ</b> là dịp để gặp gỡ, lắng nghe, chia sẻ những câu chuyện giữa các thế hệ; cùng khám phá những giá trị làm nên bản sắc Tuổi Trẻ và suy nghĩ về vai trò của mỗi chúng ta trong hành trình phía trước.</p>
+        <p class="message__para reveal"><b>Welcome to Tuổi Trẻ</b> là dịp để gặp gỡ, lắng nghe, chia sẻ những câu chuyện giữa các thế hệ; khám phá những giá trị làm nên bản sắc Tuổi Trẻ và suy nghĩ về vai trò của mỗi chúng ta trong hành trình phía trước.</p>
 
         <div class="pillars">
-          <article class="pillar reveal"><span>01</span><h3>Gặp gỡ</h3><p>Các thế hệ người Tuổi Trẻ dưới cùng một mái nhà.</p></article>
+          <article class="pillar reveal"><span>01</span><h3>Gặp gỡ</h3><p>Các thế hệ người Tuổi Trẻ dưới một mái nhà.</p></article>
           <article class="pillar reveal"><span>02</span><h3>Lắng nghe</h3><p>Những câu chuyện của người đi trước và người mới đến.</p></article>
           <article class="pillar reveal"><span>03</span><h3>Chia sẻ</h3><p>Trải nghiệm, kỷ niệm và câu chuyện của riêng bạn.</p></article>
           <article class="pillar reveal"><span>04</span><h3>Khám phá</h3><p>Giá trị làm nên bản sắc Tuổi Trẻ và vai trò của mỗi chúng ta.</p></article>
         </div>
       </div>
-
-      <div class="message__cta reveal">
-        <p>Hãy cùng tham gia và mang đến<br /><b>câu chuyện của riêng mình!</b></p>
-        <a href="#xac-nhan" class="btn">Xác nhận tham dự →</a>
-      </div>
     </section>
-
 
     <!-- ================= RSVP ================= -->
     <section class="rsvp" id="xac-nhan">
       <div class="rsvp__intro">
         <span class="label">Phản hồi thư mời</span>
         <h2>Xác nhận<br /><b>tham dự</b></h2>
-        <p>Vài phút để chúng tôi chuẩn bị chu đáo hơn — và hiểu thêm về câu chuyện của anh/chị.</p>
+        <p>Vài phút để chúng tôi chuẩn bị chu đáo hơn — và hiểu thêm về câu chuyện của <span class="guest-name-placeholder">bạn</span>.</p>
         <ul class="rsvp__facts">
           <li><span class="label">Ngày</span>Thứ Bảy, 19.12.2026</li>
           <li><span class="label">Giờ</span>08:30</li>
@@ -209,7 +202,7 @@
         <div class="done" id="doneYes" hidden>
           <span class="label">Đã ghi nhận</span>
           <h3>Cảm ơn <b data-fill="name">bạn</b>!</h3>
-          <p>Hẹn gặp <span class="guest-name-placeholder">anh/chị</span> tại <b>Welcome to Tuổi Trẻ</b> — và đừng quên mang theo câu chuyện của riêng mình.</p>
+          <p>Hẹn gặp <span class="guest-name-placeholder">bạn</span> tại <b>Welcome to Tuổi Trẻ</b> — và đừng quên mang theo câu chuyện của riêng mình.</p>
           <div class="pass">
             <div class="pass__main">
               <span class="label">Khách mời</span>
@@ -226,8 +219,8 @@
 
         <div class="done" id="doneNo" hidden>
           <span class="label">Đã ghi nhận</span>
-          <h3>Cảm ơn <span class="guest-name-placeholder">anh/chị</span> đã phản hồi</h3>
-          <p>Rất tiếc vì lần này chưa thể gặp nhau. Mái nhà Tuổi Trẻ luôn chào đón <span class="guest-name-placeholder">anh/chị</span> ở những dịp tiếp theo.</p>
+          <h3>Cảm ơn <span class="guest-name-placeholder">bạn</span> đã phản hồi</h3>
+          <p>Rất tiếc vì lần này chưa thể gặp nhau. Mái nhà Tuổi Trẻ luôn chào đón <span class="guest-name-placeholder">bạn</span> ở những dịp tiếp theo.</p>
           <div class="done__actions"><button type="button" class="link js-reset">Thay đổi phản hồi</button></div>
         </div>
       </div>
