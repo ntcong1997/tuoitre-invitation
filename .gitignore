@@ -1,0 +1,35 @@
+# Supabase setup files
+*.sql
+supabase-*.sql
+SUPABASE-*.md
+
+# Documents
+*.docx
+CHANGELOG.md
+
+# Images outside site folder
+*.jpg
+*.png
+!site/**/*.jpg
+!site/**/*.png
+
+# System files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Backup files
+*.bak
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Node modules (if any)
+node_modules/

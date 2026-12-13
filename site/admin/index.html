@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · Phản hồi thư mời · Welcome to Tuổi Trẻ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>
+        <span class="logo">tuổi trẻ</span>
+        <span class="title">Admin · Phản hồi thư mời</span>
+      </h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Login form -->
+    <div id="loginCard" class="card">
+      <h2>Đăng nhập</h2>
+      <p class="subtitle">Nhập mật khẩu admin để xem danh sách phản hồi</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminKey">Mật khẩu admin</label>
+          <input 
+            type="password" 
+            id="adminKey" 
+            name="adminKey" 
+            placeholder="Nhập mật khẩu admin" 
+            required 
+            autocomplete="off"
+          />
+        </div>
+        <p class="error" id="loginError" hidden>Mật khẩu không đúng hoặc không thể kết nối.</p>
+        <button type="submit" class="btn btn-primary" id="loginBtn">Đăng nhập</button>
+      </form>
+    </div>
+
+    <!-- Response list -->
+    <div id="responseView" hidden>
+      <div class="actions-bar">
+        <div class="stats">
+          <div class="stat-card">
+            <span class="stat-label">Tổng số phản hồi</span>
+            <span class="stat-value" id="totalCount">0</span>
+          </div>
+          <div class="stat-card stat-card--yes">
+            <span class="stat-label">Tham dự</span>
+            <span class="stat-value" id="yesCount">0</span>
+          </div>
+          <div class="stat-card stat-card--no">
+            <span class="stat-label">Không tham dự</span>
+            <span class="stat-value" id="noCount">0</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="refreshBtn">
+            ↻ Làm mới
+          </button>
+          <button type="button" class="btn btn-secondary" id="exportBtn">
+            ⬇ Xuất CSV
+          </button>
+          <button type="button" class="btn btn-ghost" id="logoutBtn">
+            Đăng xuất
+          </button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <label for="filterAttending">Lọc theo:</label>
+          <select id="filterAttending">
+            <option value="">Tất cả</option>
+            <option value="Có">Tham dự</option>
+            <option value="Không">Không tham dự</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="searchBox">Tìm kiếm:</label>
+          <input 
+            type="text" 
+            id="searchBox" 
+            placeholder="Tìm theo tên, từ khóa..." 
+          />
+        </div>
+      </div>
+
+      <div id="loadingIndicator" class="loading">
+        <div class="spinner"></div>
+        <p>Đang tải dữ liệu...</p>
+      </div>
+
+      <div id="responseList" class="response-list"></div>
+
+      <p id="emptyState" class="empty-state" hidden>
+        Chưa có phản hồi nào.
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>Welcome to Tuổi Trẻ · Admin Dashboard</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
