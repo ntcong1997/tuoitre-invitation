@@ -411,3 +411,221 @@
     loginForm.dispatchEvent(new Event("submit"));
   }
 })();
+
+  // ================= INVITATION GENERATOR =================
+  const generateForm = $("#generateForm");
+  const generateBtn = $("#generateBtn");
+  const generatedResult = $("#generatedResult");
+  const generatedLink = $("#generatedLink");
+  const copyBtn = $("#copyBtn");
+  const invitationsList = $("#invitationsList");
+  const invitationCount = $("#invitationCount");
+
+  let allInvitations = [];
+
+  // Generate unique code from name
+  function generateCode(name) {
+    const cleaned = name
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "") // Remove diacritics
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    const timestamp = Date.now().toString(36);
+    return `${cleaned}-${timestamp}`;
+  }
+
+  // Generate invitation link
+  generateForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("#guestName").value.trim();
+    if (!name) return;
+
+    const config = window.SUPABASE_CONFIG;
+    if (!config || !config.url || !config.anonKey) {
+      alert("Lỗi cấu hình Supabase");
+      return;
+    }
+
+    generateBtn.disabled = true;
+    generateBtn.textContent = "Đang tạo...";
+
+    try {
+      const code = generateCode(name);
+      const link = `${window.location.origin}/?code=${code}&name=${encodeURIComponent(name)}`;
+
+      // Save to Supabase
+      const response = await fetch(`${config.url}/rest/v1/invitations`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": config.anonKey,
+          "Authorization": `Bearer ${config.anonKey}`,
+          "Prefer": "return=representation"
+        },
+        body: JSON.stringify({
+          guest_name: name,
+          invitation_link: link,
+          invitation_code: code,
+          sent: false,
+          opened: false,
+          responded: false
+        })
+      });
+
+      if (!response.ok) {
+        const error = await response.text();
+        console.error("Create invitation error:", error);
+        alert("Không thể tạo link. Vui lòng thử lại.");
+        return;
+      }
+
+      // Show result
+      generatedLink.value = link;
+      generatedResult.hidden = false;
+      $("#guestName").value = "";
+
+      // Reload invitations list
+      await loadInvitations();
+    } catch (err) {
+      console.error("Generate error:", err);
+      alert("Không thể tạo link. Vui lòng thử lại.");
+    } finally {
+      generateBtn.disabled = false;
+      generateBtn.textContent = "Tạo link";
+    }
+  });
+
+  // Copy link
+  copyBtn.addEventListener("click", () => {
+    generatedLink.select();
+    document.execCommand("copy");
+    copyBtn.textContent = "✅ Đã copy!";
+    setTimeout(() => {
+      copyBtn.textContent = "📋 Copy";
+    }, 2000);
+  });
+
+  // Load invitations
+  async function loadInvitations() {
+    const config = window.SUPABASE_CONFIG;
+    if (!config || !config.url || !config.anonKey) return;
+
+    try {
+      const response = await fetch(
+        `${config.url}/rest/v1/invitations?select=*&order=created_at.desc`,
+        {
+          headers: {
+            "apikey": config.anonKey,
+            "Authorization": `Bearer ${config.anonKey}`
+          }
+        }
+      );
+
+      if (!response.ok) {
+        console.error("Load invitations error:", await response.text());
+        return;
+      }
+
+      allInvitations = await response.json();
+      renderInvitations();
+    } catch (err) {
+      console.error("Load invitations error:", err);
+    }
+  }
+
+  // Render invitations
+  function renderInvitations() {
+    invitationCount.textContent = allInvitations.length;
+
+    if (allInvitations.length === 0) {
+      invitationsList.innerHTML = '<p class="empty-state">Chưa có thư mời nào được tạo.</p>';
+      return;
+    }
+
+    invitationsList.innerHTML = allInvitations
+      .map(
+        (inv) => `
+      <div class="invitation-item">
+        <div class="invitation-info">
+          <div class="invitation-name">${escapeHtml(inv.guest_name)}</div>
+          <div class="invitation-meta">
+            ${formatTimestamp(inv.created_at)} · Code: ${inv.invitation_code}
+          </div>
+        </div>
+        <div class="invitation-status">
+          ${inv.responded ? '<span class="status-badge status-badge--responded">Đã phản hồi</span>' : ""}
+          ${inv.opened && !inv.responded ? '<span class="status-badge status-badge--opened">Đã mở</span>' : ""}
+          ${!inv.opened && !inv.responded ? '<span class="status-badge status-badge--sent">Đã tạo</span>' : ""}
+        </div>
+        <div class="invitation-actions">
+          <button class="btn-icon" data-action="copy" data-link="${escapeHtml(inv.invitation_link)}" title="Copy link">
+            📋
+          </button>
+          <button class="btn-icon" data-action="delete" data-id="${inv.id}" title="Xóa">
+            🗑️
+          </button>
+        </div>
+      </div>
+    `
+      )
+      .join("");
+
+    // Attach event listeners
+    $$(".btn-icon", invitationsList).forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const action = btn.dataset.action;
+        if (action === "copy") {
+          const link = btn.dataset.link;
+          navigator.clipboard.writeText(link);
+          btn.textContent = "✅";
+          setTimeout(() => {
+            btn.textContent = "📋";
+          }, 2000);
+        } else if (action === "delete") {
+          const id = btn.dataset.id;
+          if (!confirm("Xóa thư mời này?")) return;
+          await deleteInvitation(id);
+        }
+      });
+    });
+  }
+
+  // Delete invitation
+  async function deleteInvitation(id) {
+    const config = window.SUPABASE_CONFIG;
+    if (!config || !config.url || !config.anonKey) return;
+
+    try {
+      const response = await fetch(`${config.url}/rest/v1/invitations?id=eq.${id}`, {
+        method: "DELETE",
+        headers: {
+          "apikey": config.anonKey,
+          "Authorization": `Bearer ${config.anonKey}`
+        }
+      });
+
+      if (!response.ok) {
+        console.error("Delete invitation error:", await response.text());
+        alert("Không thể xóa. Vui lòng thử lại.");
+        return;
+      }
+
+      allInvitations = allInvitations.filter((inv) => inv.id !== parseInt(id));
+      renderInvitations();
+    } catch (err) {
+      console.error("Delete invitation error:", err);
+      alert("Không thể xóa. Vui lòng thử lại.");
+    }
+  }
+
+  // Auto-load invitations when login success
+  const originalLoadResponses = loadResponses;
+  loadResponses = async function (key) {
+    const success = await originalLoadResponses(key);
+    if (success) {
+      await loadInvitations();
+    }
+    return success;
+  };
+})();

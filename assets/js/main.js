@@ -3,6 +3,23 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  /* ---------- Get guest info from URL ---------- */
+  const urlParams = new URLSearchParams(window.location.search);
+  const guestName = urlParams.get('name') || urlParams.get('guest') || '';
+  const invitationCode = urlParams.get('code') || '';
+  
+  // Display guest name if available
+  if (guestName) {
+    // Update welcome message
+    const welcomeEl = document.createElement('div');
+    welcomeEl.className = 'guest-welcome';
+    welcomeEl.innerHTML = `<p>Kính chào <strong>${guestName}</strong>,</p>`;
+    const ticketZone = $('.ticket-zone');
+    if (ticketZone) {
+      ticketZone.insertBefore(welcomeEl, ticketZone.firstChild.nextSibling);
+    }
+  }
+
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
@@ -100,7 +117,6 @@
     if (!a) errs.push(showErr("attending"));
     if (a === "Không" && !val("reason")) errs.push(showErr("reason"));
     if (a === "Có") {
-      if (!val("fullName")) errs.push(showErr("fullName"));
       const t = checked("tenure")[0];
       if (!t || (t === "Khác" && !val("tenureOther"))) errs.push(showErr("tenure"));
       if (!checked("attendedBefore").length) errs.push(showErr("attendedBefore"));
@@ -114,13 +130,17 @@
 
   const collect = () => {
     const a = attending();
-    const base = { timestamp: new Date().toISOString(), attending: a };
+    const base = { 
+      timestamp: new Date().toISOString(), 
+      attending: a,
+      fullName: guestName || 'Khách mời',
+      invitationCode: invitationCode
+    };
     if (a === "Không") return { ...base, reason: val("reason") };
     const tenure = checked("tenure")[0];
     const ex = checked("expectations");
     return {
       ...base,
-      fullName: val("fullName"),
       tenure: tenure === "Khác" ? `Khác: ${val("tenureOther")}` : tenure,
       attendedBefore: checked("attendedBefore")[0],
       expectations: ex.map((x) => (x === "Ý kiến khác" ? `Khác: ${val("expectationsOther")}` : x)).join(" | "),
@@ -143,6 +163,7 @@
       attending: data.attending,
       reason: data.reason || null,
       full_name: data.fullName || null,
+      invitation_code: data.invitationCode || null,
       tenure: data.tenure || null,
       attended_before: data.attendedBefore || null,
       expectations: data.expectations || null,
@@ -187,6 +208,25 @@
     submitBtn.disabled = true; submitBtn.textContent = "Đang gửi…";
     try {
       await send(data);
+      
+      // Mark invitation as responded (if code exists)
+      if (invitationCode && window.SUPABASE_CONFIG) {
+        try {
+          await fetch(`${window.SUPABASE_CONFIG.url}/rest/v1/invitations?invitation_code=eq.${invitationCode}`, {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': window.SUPABASE_CONFIG.anonKey,
+              'Authorization': `Bearer ${window.SUPABASE_CONFIG.anonKey}`,
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify({ responded: true })
+          });
+        } catch (err) {
+          console.warn('Could not mark invitation as responded:', err);
+        }
+      }
+      
       form.hidden = true;
       if (data.attending === "Có") {
         $$('[data-fill="name"]', doneYes).forEach((el) => (el.textContent = data.fullName));
