@@ -308,8 +308,13 @@ h2 b { color: var(--red); }
   font-size: 20px; display: flex; align-items: center; justify-content: center;
   box-shadow: 0 4px 16px rgba(214, 31, 38, .4);
   transition: transform .2s, box-shadow .2s;
+  animation: music-pulse 2s ease-in-out infinite;
 }
-.music-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(214, 31, 38, .6); }
+@keyframes music-pulse {
+  0%, 100% { box-shadow: 0 4px 16px rgba(214, 31, 38, .4); }
+  50% { box-shadow: 0 4px 28px rgba(214, 31, 38, .75), 0 0 0 8px rgba(214, 31, 38, .15); }
+}
+.music-btn:hover { transform: scale(1.1); }
 .music-btn.is-playing { animation: spin 4s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 

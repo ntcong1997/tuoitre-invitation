@@ -266,18 +266,15 @@
   if (music && musicBtn) {
     music.volume = 0.35;
 
-    // Autoplay on first user interaction
-    const tryAutoplay = () => {
+    // Autoplay on first user interaction (click only - scroll không được browser chấp nhận)
+    const tryAutoplay = (e) => {
+      if (e.target === musicBtn) return; // musicBtn có handler riêng
       music.play().then(() => {
         setPlaying(true);
+        document.removeEventListener("click", tryAutoplay);
       }).catch(() => {});
-      document.removeEventListener("click", tryAutoplay);
-      document.removeEventListener("scroll", tryAutoplay);
-      document.removeEventListener("keydown", tryAutoplay);
     };
     document.addEventListener("click", tryAutoplay);
-    document.addEventListener("scroll", tryAutoplay);
-    document.addEventListener("keydown", tryAutoplay);
 
     musicBtn.addEventListener("click", (e) => {
       e.stopPropagation();
