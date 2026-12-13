@@ -36,6 +36,8 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 
 /* ---------- Common ---------- */
 .logo { font-weight: 900; font-size: 24px; letter-spacing: -.045em; color: var(--red); text-decoration: none; line-height: 1; }
+.logo-link { display: flex; align-items: center; text-decoration: none; }
+.logo-img { height: 36px; width: auto; mix-blend-mode: screen; filter: contrast(1.1); }
 .label { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
 .label--light { color: rgba(255, 255, 255, .85); }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(224, 27, 34, .7); animation: pulse 1.8s infinite; }
@@ -74,7 +76,11 @@ h2 b { color: var(--red); }
    TICKET
    ========================================================= */
 .ticket-zone { padding: clamp(36px, 6vw, 64px) clamp(16px, 4vw, 48px) 96px; display: flex; flex-direction: column; align-items: center; }
-.kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 28px; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+.kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: rgba(255, 255, 255, .9); }
+.kicker--large { font-size: 18px; letter-spacing: .05em; font-family: var(--sans); text-transform: none; color: #fff; }
+.kicker--large strong { color: var(--red); }
+.kicker--sub { font-size: 14px; color: rgba(255,255,255,.75); margin-bottom: 28px; }
+.dot--hidden { opacity: 0; }
 
 .ticket {
   width: 100%; max-width: 1060px;
