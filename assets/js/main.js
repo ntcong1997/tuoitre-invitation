@@ -10,15 +10,6 @@
   
   // Display guest name if available
   if (guestName) {
-    // Update welcome message
-    const welcomeEl = document.createElement('div');
-    welcomeEl.className = 'guest-welcome';
-    welcomeEl.innerHTML = `<p>Kính chào <strong>${guestName}</strong>,</p>`;
-    const ticketZone = $('.ticket-zone');
-    if (ticketZone) {
-      ticketZone.insertBefore(welcomeEl, ticketZone.firstChild.nextSibling);
-    }
-    
     // Replace all "anh/chị" with guest name
     $$('.guest-name-placeholder').forEach((el) => {
       el.textContent = guestName;
@@ -239,7 +230,6 @@
       form.hidden = true;
       if (data.attending === "Có") {
         $$('[data-fill="name"]', doneYes).forEach((el) => (el.textContent = data.fullName));
-        $('[data-fill="keywords"]', doneYes).textContent = data.keywords;
         doneYes.hidden = false;
       } else {
         doneNo.hidden = false;
