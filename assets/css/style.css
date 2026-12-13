@@ -38,8 +38,8 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 /* ---------- Common ---------- */
 .logo { font-weight: 900; font-size: 24px; letter-spacing: -.045em; color: var(--red); text-decoration: none; line-height: 1; }
 .logo-link { display: flex; align-items: center; text-decoration: none; }
-.logo-img { height: 36px; width: auto; mix-blend-mode: multiply; filter: contrast(1.1); }
-.logo-img--footer { mix-blend-mode: normal; filter: brightness(0) invert(1); }
+.logo-img { height: 36px; width: auto; mix-blend-mode: multiply; filter: contrast(1.1) sepia(1) saturate(0.8) hue-rotate(330deg); }
+.logo--footer { color: #fff; }
 .label { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
 .label--light { color: var(--muted); }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(224, 27, 34, .7); animation: pulse 1.8s infinite; }
