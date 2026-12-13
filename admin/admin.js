@@ -191,7 +191,7 @@
         <div class="response-item response-item--no" data-id="${r.id}">
           <div class="response-header">
             <div class="response-header-left">
-              <div class="response-name">Không tham dự</div>
+              <div class="response-name">${escapeHtml(r.fullName || "Khách mời")} - Không tham dự</div>
               <div class="response-meta">${timestamp}</div>
             </div>
             <div class="response-header-right">
@@ -218,7 +218,7 @@
       <div class="response-item response-item--yes" data-id="${r.id}">
         <div class="response-header">
           <div class="response-header-left">
-            <div class="response-name">${escapeHtml(r.fullName || "—")}</div>
+            <div class="response-name">${escapeHtml(r.fullName || "Khách mời")}</div>
             <div class="response-meta">${timestamp}</div>
           </div>
           <div class="response-header-right">

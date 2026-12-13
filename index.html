@@ -128,7 +128,7 @@
         <form id="rsvpForm" novalidate>
           <!-- Q1 -->
           <fieldset class="q" data-q="attend">
-            <legend><span class="q__no">01</span>Anh/chị sẽ tham dự chứ?<em>*</em></legend>
+            <legend><span class="q__no">01</span><span class="guest-name-placeholder">Anh/chị</span> sẽ tham dự chứ?<em>*</em></legend>
             <div class="choice-row">
               <label class="choice choice--big">
                 <input type="radio" name="attending" value="Có" required />
@@ -145,7 +145,7 @@
           <!-- NO branch -->
           <div class="branch" data-branch="Không" hidden>
             <fieldset class="q">
-              <legend><span class="q__no">02</span>Lý do anh/chị không thể tham dự<em>*</em></legend>
+              <legend><span class="q__no">02</span>Lý do <span class="guest-name-placeholder">anh/chị</span> không thể tham dự<em>*</em></legend>
               <textarea name="reason" rows="3" placeholder="Chia sẻ ngắn gọn lý do…"></textarea>
               <p class="err" data-err="reason">Vui lòng cho chúng tôi biết lý do.</p>
             </fieldset>
@@ -166,7 +166,7 @@
             </fieldset>
 
             <fieldset class="q">
-              <legend><span class="q__no">03</span>Anh/chị đã từng tham gia chương trình tìm hiểu về văn hóa, truyền thống Tuổi Trẻ chưa?<em>*</em></legend>
+              <legend><span class="q__no">03</span><span class="guest-name-placeholder">Anh/chị</span> đã từng tham gia chương trình tìm hiểu về văn hóa, truyền thống Tuổi Trẻ chưa?<em>*</em></legend>
               <div class="choice-row">
                 <label class="choice"><input type="radio" name="attendedBefore" value="Đã tham gia" /><span>Đã tham gia</span></label>
                 <label class="choice"><input type="radio" name="attendedBefore" value="Chưa tham gia" /><span>Chưa tham gia</span></label>
@@ -175,7 +175,7 @@
             </fieldset>
 
             <fieldset class="q">
-              <legend><span class="q__no">04</span>Anh/chị mong đợi điều gì khi tham gia Welcome to Tuổi Trẻ?<em>*</em><small>Có thể chọn nhiều đáp án</small></legend>
+              <legend><span class="q__no">04</span><span class="guest-name-placeholder">Anh/chị</span> mong đợi điều gì khi tham gia Welcome to Tuổi Trẻ?<em>*</em><small>Có thể chọn nhiều đáp án</small></legend>
               <div class="choice-col">
                 <label class="choice choice--check"><input type="checkbox" name="expectations" value="Tìm hiểu thêm về truyền thống, văn hóa và con người Tuổi Trẻ" /><span>Tìm hiểu thêm về truyền thống, văn hóa và con người Tuổi Trẻ</span></label>
                 <label class="choice choice--check"><input type="checkbox" name="expectations" value="Giao lưu, kết nối với đồng nghiệp ở các thế hệ" /><span>Giao lưu, kết nối với đồng nghiệp ở các thế hệ</span></label>
@@ -194,7 +194,7 @@
             </fieldset>
 
             <fieldset class="q">
-              <legend><span class="q__no">06</span>Anh/chị có điều gì muốn gửi gắm hoặc chia sẻ với chương trình không?<small>Không bắt buộc</small></legend>
+              <legend><span class="q__no">06</span><span class="guest-name-placeholder">Anh/chị</span> có điều gì muốn gửi gắm hoặc chia sẻ với chương trình không?<small>Không bắt buộc</small></legend>
               <textarea name="message" rows="4" placeholder="Câu chuyện, mong muốn, lời nhắn…"></textarea>
             </fieldset>
           </div>
@@ -209,7 +209,7 @@
         <div class="done" id="doneYes" hidden>
           <span class="label">Đã ghi nhận</span>
           <h3>Cảm ơn <b data-fill="name">bạn</b>!</h3>
-          <p>Hẹn gặp anh/chị tại <b>Welcome to Tuổi Trẻ</b> — và đừng quên mang theo câu chuyện của riêng mình.</p>
+          <p>Hẹn gặp <span class="guest-name-placeholder">anh/chị</span> tại <b>Welcome to Tuổi Trẻ</b> — và đừng quên mang theo câu chuyện của riêng mình.</p>
           <div class="pass">
             <div class="pass__main">
               <span class="label">Khách mời</span>
@@ -226,8 +226,8 @@
 
         <div class="done" id="doneNo" hidden>
           <span class="label">Đã ghi nhận</span>
-          <h3>Cảm ơn anh/chị đã phản hồi</h3>
-          <p>Rất tiếc vì lần này chưa thể gặp nhau. Mái nhà Tuổi Trẻ luôn chào đón anh/chị ở những dịp tiếp theo.</p>
+          <h3>Cảm ơn <span class="guest-name-placeholder">anh/chị</span> đã phản hồi</h3>
+          <p>Rất tiếc vì lần này chưa thể gặp nhau. Mái nhà Tuổi Trẻ luôn chào đón <span class="guest-name-placeholder">anh/chị</span> ở những dịp tiếp theo.</p>
           <div class="done__actions"><button type="button" class="link js-reset">Thay đổi phản hồi</button></div>
         </div>
       </div>

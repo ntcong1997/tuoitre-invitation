@@ -18,6 +18,11 @@
     if (ticketZone) {
       ticketZone.insertBefore(welcomeEl, ticketZone.firstChild.nextSibling);
     }
+    
+    // Replace all "anh/chị" with guest name
+    $$('.guest-name-placeholder').forEach((el) => {
+      el.textContent = guestName;
+    });
   }
 
   /* ---------- Reveal on scroll ---------- */
