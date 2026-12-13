@@ -10,8 +10,8 @@
   
   // Display guest name if available
   if (guestName) {
-    // Replace all "anh/chị" with guest name
-    $$('.guest-name-placeholder').forEach((el) => {
+    // Chỉ thay tên ở các vị trí ngoài form (ticket, lời chào)
+    $$('.js-name-display').forEach((el) => {
       el.textContent = guestName;
     });
     
