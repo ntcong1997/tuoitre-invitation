@@ -1,12 +1,13 @@
 :root {
-  --bg: #0d1117;
-  --bg-2: #161b22;
+  --bg: #1a0a0b;
+  --bg-2: #2a1012;
   --red: #e01b22;
   --red-2: #b3121a;
   --cream: #f6f1e7;
-  --ink: #141414;
-  --muted: #6c665e;
-  --line: rgba(255, 255, 255, .12);
+  --ink: #2d0a0c;
+  --muted: #8c7070;
+  --line: rgba(224, 100, 100, .18);
+  --blue-accent: #1a3a5c;
   --sans: "Be Vietnam Pro", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --stub: 240px;
@@ -21,7 +22,7 @@ body {
 }
 body::before { /* red glow */
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(224, 27, 34, .22), transparent 70%), radial-gradient(ellipse 60% 40% at 80% 80%, rgba(14, 60, 100, .18), transparent 60%);
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(224, 27, 34, .35), transparent 70%), radial-gradient(ellipse 60% 40% at 80% 80%, rgba(20, 80, 150, .28), transparent 60%);
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
